@@ -1,0 +1,23 @@
+:root { --bg:#f6f7f9; --fg:#1b1f24; --card:#fff; --muted:#5b6670; --line:#d9dee3; --ok:#1a7f4b; --warn:#b26a00; --bad:#b42318; --na:#6b7280; --accent:#1f4fd8; }
+@media (prefers-color-scheme: dark) { :root { --bg:#12151a; --fg:#e6e9ed; --card:#1b2027; --muted:#9aa5b1; --line:#2d353f; --ok:#4ade80; --warn:#fbbf24; --bad:#f87171; --na:#9ca3af; --accent:#7aa2ff; } }
+* { box-sizing: border-box; }
+body { margin:0; font:15px/1.5 system-ui,sans-serif; background:var(--bg); color:var(--fg); }
+header, main { max-width:1100px; margin:0 auto; padding:16px 20px; }
+h1 { margin:0; font-size:1.5rem; }
+.cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:12px; margin-bottom:16px; }
+.card, .panel { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:14px; }
+.card .num { font-size:1.8rem; font-weight:700; }
+.card .label { color:var(--muted); font-size:.85rem; }
+.bar { height:8px; background:var(--line); border-radius:4px; overflow:hidden; margin-top:8px; }
+.bar > div { height:100%; background:var(--accent); width:0; }
+.toolbar { display:flex; flex-wrap:wrap; gap:10px; margin-bottom:12px; align-items:center; }
+select, button { font:inherit; padding:6px 10px; border:1px solid var(--line); border-radius:6px; background:var(--card); color:var(--fg); }
+button { cursor:pointer; } button:focus-visible, select:focus-visible { outline:2px solid var(--accent); }
+.table-wrap { overflow-x:auto; margin-bottom:16px; }
+table { width:100%; border-collapse:collapse; }
+th, td { text-align:left; padding:8px 10px; border-bottom:1px solid var(--line); vertical-align:top; }
+th { color:var(--muted); font-size:.8rem; text-transform:uppercase; }
+.pill { padding:2px 8px; border-radius:10px; font-size:.8rem; border:1px solid currentColor; white-space:nowrap; }
+.st-implemented { color:var(--ok); } .st-partial { color:var(--warn); } .st-not-implemented { color:var(--bad); } .st-not-applicable { color:var(--na); }
+.sev-critical { color:var(--bad); } .sev-high { color:var(--warn); } .sev-medium { color:var(--accent); } .sev-low { color:var(--na); }
+@media print { .toolbar, header button { display:none; } body { background:#fff; color:#000; } }

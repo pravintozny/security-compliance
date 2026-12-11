@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Security Control Dashboard</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header><h1>Security Control Dashboard</h1></header>
+  <main>
+    <section class="cards" aria-label="Summary">
+      <div class="card"><div class="num" id="score">0%</div><div class="label">Compliance score</div><div class="bar"><div id="score-bar"></div></div></div>
+      <div class="card"><div class="num" id="count-implemented">0</div><div class="label">Implemented</div></div>
+      <div class="card"><div class="num" id="count-partial">0</div><div class="label">Partial</div></div>
+      <div class="card"><div class="num" id="count-not-implemented">0</div><div class="label">Not implemented</div></div>
+      <div class="card"><div class="num" id="count-not-applicable">0</div><div class="label">Not applicable</div></div>
+    </section>
+    <div class="toolbar">
+      <label>Framework <select id="f-framework"><option value="">All</option></select></label>
+      <label>Status <select id="f-status"><option value="">All</option></select></label>
+      <label>Severity <select id="f-severity"><option value="">All</option></select></label>
+      <button id="download-md" type="button">Download Markdown report</button>
+      <button id="print" type="button">Print</button>
+    </div>
+    <div class="table-wrap panel">
+      <table>
+        <thead><tr><th>ID</th><th>Control</th><th>Framework</th><th>Family</th><th>Severity</th><th>Status</th><th>Owner</th><th>Last reviewed</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+    <section id="report" class="panel" aria-label="Report"></section>
+  </main>
+  <script src="controls-data.js"></script>
+  <script src="report.js"></script>
+  <script src="dashboard.js"></script>
+</body>
+</html>
